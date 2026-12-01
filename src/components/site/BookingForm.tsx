@@ -159,7 +159,9 @@ export function BookingForm(props: BookingFormProps) {
           </Label>
           {/* scroll-mt-16: a link from the error box scrolls the field into view with its label above. */}
           <Input id="name" name="name" autoComplete="name" required defaultValue={values.name} className="scroll-mt-16" {...problem('name')} />
-          {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
+         <p className="text-sm text-ink-soft">
+  Use a made-up name for this practice booking (add your personal code from your hand-in card if you have one).
+</p> {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
         </div>
 
         <div className="grid gap-2">
