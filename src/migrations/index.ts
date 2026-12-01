@@ -6,6 +6,7 @@ import * as migration_20261004_205526_booking_request_id from './20261004_205526
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
 import * as migration_20261127_135943 from './20261127_135943';
 import * as migration_20261127_151058 from './20261127_151058';
+import * as migration_20261201_130447 from './20261201_130447';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261127_151058.up,
     down: migration_20261127_151058.down,
-    name: '20261127_151058'
+    name: '20261127_151058',
+  },
+  {
+    up: migration_20261201_130447.up,
+    down: migration_20261201_130447.down,
+    name: '20261201_130447'
   },
 ];
