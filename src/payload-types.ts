@@ -94,6 +94,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    repairs: {
+      bookings: 'bookings';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -344,7 +347,12 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
-  whatToBring?: string | null;
+  whatToBring?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
     hasNextPage?: boolean;
@@ -387,6 +395,7 @@ export interface Booking {
   name: string;
   email: string;
   note?: string | null;
+  repairs?: (number | Repair)[] | null;
   /**
    * The member who was logged in when they booked (members' area only).
    */
@@ -395,6 +404,23 @@ export interface Booking {
    * Filled in by the booking form. It stops the same form from saving two bookings.
    */
   requestId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "repairs".
+ */
+export interface Repair {
+  id: number;
+  name: string;
+  price: number;
+  description?: string | null;
+  bookings?: {
+    docs?: (number | Booking)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -426,18 +452,6 @@ export interface Member {
     | null;
   password?: string | null;
   collection: 'members';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "repairs".
- */
-export interface Repair {
-  id: number;
-  name: string;
-  price: number;
-  description?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -669,7 +683,12 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
-  whatToBring?: T;
+  whatToBring?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -696,6 +715,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  repairs?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;
@@ -709,6 +729,7 @@ export interface RepairsSelect<T extends boolean = true> {
   name?: T;
   price?: T;
   description?: T;
+  bookings?: T;
   updatedAt?: T;
   createdAt?: T;
 }
